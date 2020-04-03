@@ -1,6 +1,7 @@
 import os
 import yaml
 import pytest
+
 import testinfra.utils.ansible_runner
 
 testinfra_hosts = testinfra.utils.ansible_runner.AnsibleRunner(
@@ -8,9 +9,9 @@ testinfra_hosts = testinfra.utils.ansible_runner.AnsibleRunner(
 
 
 @pytest.fixture()
-def AnsibleDefaults(Ansible):
+def AnsibleDefaults():
     with open("../../defaults/main.yml", 'r') as stream:
-        return yaml.load(stream)
+        return yaml.load(stream, Loader=yaml.FullLoader)
 
 
 def test_grafana_config_file(host, AnsibleDefaults):
